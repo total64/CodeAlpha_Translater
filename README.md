@@ -56,12 +56,6 @@ The project is being developed with four translation modes, automatic language d
 - Improve speech recognition and voice generation.
 - Add translation history and personalized settings.
 
-## Author
-
-**Naaol Raffisaa Daargee**
-
-Software Engineering Student | AI and Full-Stack Development
-
 ---
 
 *AbayaAI - Breaking language barriers, connecting the world.*
