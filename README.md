@@ -1,49 +1,67 @@
-# Global Multilingual Translation Platform — LangBridge Global v2.0
+# AbayaAI
 
-A streamlined, **four-mode** international translation platform powered by **one shared, provider-independent backend translation engine**.
+### Global Multilingual Translation Platform
 
-## Four Translation Modes
+AbayaAI is a translation platform designed to make communication between people who speak different languages easier. It brings text, document, image, and audio translation together in one place.
 
-1. **Text Translation** (`/translate`) — Live auto-detection, searchable **237-language** BCP 47 catalogue (15 RTL), swap, clear, copy, share, TXT export, and real **neural TTS playback** (`edge-tts`).
-2. **Document Translation** (`/documents`) — Drag-and-drop PDF, DOCX, and TXT uploads, structured heading/paragraph/table extraction, batched translation through the shared engine, cancel support, warnings, side-by-side preview, and downloadable **PDF, DOCX, and TXT** outputs.
-3. **Image Translation** (`/images`) — Drag-and-drop JPG, JPEG, PNG, and WEBP uploads, real OCR with bounding boxes (RapidOCR / Tesseract / Google Vision), shared translation per region, and two views: **Extracted Translation** (copy/download TXT) & **Translated Image** side-by-side overlay (download **PNG** or **JPG** without modifying the original).
-4. **Audio Translation** (`/audio`) — Audio file upload (MP3, WAV, M4A, WEBM, OGG, FLAC) or live microphone recording with playback before submit, speech-to-text transcription, shared translation, and three distinct output sections: **Original Audio & Transcript**, **Translated Text** (copy/TXT), and **Translated Audio** (real neural MP3 player + download).
+The goal is to provide a simple and convenient way to translate different types of content, with automatic language detection and flexible language selection.
 
-Plus **About**, **Settings** (live engine status & 237-language capability matrix), and **Theme Toggle** (Obsidian & Gold dark / Alabaster & Bronze light).
+## Key Features
 
-## Quick Start
+- **Text Translation:** Enter or paste text and translate it into another language.
+- **Document Translation:** Upload documents and translate their content.
+- **Image Translation:** Extract text from images using OCR and translate it.
+- **Audio Translation:** Convert speech into text, translate it, and generate audio in the target language.
+- **Automatic Language Detection:** Detect the source language without requiring users to select it manually.
+- **Language Selection:** Search and choose source and target languages.
+- **Text-to-Speech:** Listen to translated text.
+- **Copy and Download:** Copy or save translation results.
 
-```powershell
-# Terminal 1 — Backend (http://localhost:8000/api/v1/docs)
-cd backend
-python -m pip install -r requirements.txt
-python -m uvicorn app.main:app --reload --port 8000
+## Translation Modes
 
-# Terminal 2 — Frontend (http://localhost:5173)
-cd frontend
-npm install
-npm run dev
-```
+| Mode | Input | Output |
+|---|---|---|
+| Text | Typed or pasted text | Translated text |
+| Document | PDF, DOCX, TXT | Translated document |
+| Image | JPG, PNG, WEBP | Extracted and translated text |
+| Audio | Audio file or recording | Translated text and speech |
 
-Live translations work **immediately out of the box** via the zero-key `google_web` adapter (`mymemory` fallback) and real **Microsoft Edge neural TTS (`edge-tts`)**. For production SLA / enterprise DPA workloads, configure `GOOGLE_CLOUD_TRANSLATE_ENABLED`, `AZURE_TRANSLATOR_ENABLED`, `DEEPL_ENABLED`, `AMAZON_TRANSLATE_ENABLED`, or `LIBRETRANSLATE_ENABLED` in `.env` — commercial adapters automatically take higher routing priority.
+## Language Support
 
-## API Endpoints
+AbayaAI aims to support more than 190 languages, making it useful for communication across different regions and cultures.
 
-- `POST /api/v1/translate/text` (alias `POST /api/v1/translate`)
-- `POST /api/v1/translate/document` (alias `POST /api/v1/documents/translate`)
-- `GET /api/v1/documents/jobs/{job_id}/download/{txt|docx|pdf}`
-- `POST /api/v1/translate/image` (alias `POST /api/v1/images/translate`)
-- `GET /api/v1/images/files/{file_id}?download=true`
-- `POST /api/v1/translate/audio` (alias `POST /api/v1/speech/translate`)
-- `POST /api/v1/speech/transcribe` · `POST /api/v1/speech/synthesize` · `POST /api/v1/speech/synthesize-url`
-- `GET /api/v1/speech/audio/{file_id}?download=true` · `GET /api/v1/speech/voices`
-- `GET /api/v1/translate/jobs/{job_id}` · `DELETE /api/v1/documents/jobs/{job_id}`
-- `GET /api/v1/languages` · `GET /api/v1/languages/capabilities`
-- `GET /api/v1/health` · `GET /api/v1/docs`
+Actual language availability depends on the translation provider and its support for each language pair and input format.
 
-## Tests
+## Automatic Language Detection
 
-```powershell
-cd backend && python -m pytest -v
-cd frontend && npm test && npm run build
-```
+Users do not need to choose the source language manually. AbayaAI identifies the language of submitted text or extracted content and selects it automatically when it can be detected reliably.
+
+For documents, images, and audio, language detection takes place after the content has been extracted or transcribed.
+
+## Technology Stack
+
+AbayaAI uses modern web technologies and language processing services to handle different translation tasks. The specific technologies and translation providers are documented as development progresses.
+
+## Project Status
+
+**Currently in development.**
+
+The project is being developed with four translation modes, automatic language detection, and a shared translation system.
+
+## Future Improvements
+
+- Improve translation accuracy.
+- Expand language and provider support.
+- Preserve document formatting more accurately.
+- Improve speech recognition and voice generation.
+- Add translation history and personalized settings.
+
+## Author
+
+**Naaol Raffisaa Daargee**
+
+Software Engineering Student | AI and Full-Stack Development
+
+---
+
+*AbayaAI - Breaking language barriers, connecting the world.*
