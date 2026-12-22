@@ -1,0 +1,51 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: [
+          '"Cormorant Garamond"',
+          '"Noto Sans Ethiopic"',
+          '"Noto Sans Arabic"',
+          '"Noto Sans JP"',
+          '"Noto Sans SC"',
+          '"Noto Sans KR"',
+          '"Noto Sans Devanagari"',
+          '"Noto Sans Hebrew"',
+          '"Noto Sans Thai"',
+          "Georgia",
+          "serif",
+        ],
+        sans: [
+          '"Inter"',
+          '"Noto Sans Ethiopic"',
+          '"Noto Sans Arabic"',
+          '"Noto Sans JP"',
+          '"Noto Sans SC"',
+          "system-ui",
+          "-apple-system",
+          "sans-serif",
+        ],
+      },
+      colors: {
+        obsidian: "#0B0B0D",
+        rail: "#101013",
+        panel: "#111114",
+        elevated: "#18181C",
+        hovercard: "#1E1E24",
+        hairline: "#26262B",
+        gold: "#DFC394",
+        "gold-hover": "#EAD2A8",
+        ivory: "#F4F1EA",
+        taupe: "#8E8A82",
+        alabaster: "#F8F6F1",
+        creamline: "#E2DDD3",
+        bronze: "#8C6B32",
+        "bronze-hover": "#765827",
+      },
+    },
+  },
+  plugins: [],
+};
