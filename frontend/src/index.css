@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html.dark {
+  --bg-canvas: #0b0b0d;
+  --bg-rail: #101013;
+  --bg-panel: #111114;
+  --bg-elevated: #18181c;
+  --bg-hover: #1e1e24;
+  --bg-selected: #1c1c22;
+  --border-hairline: #26262b;
+  --accent: #dfc394;
+  --accent-hover: #ead2a8;
+  --accent-ink: #0b0b0d;
+  --accent-soft: rgba(223, 195, 148, 0.1);
+  --text-primary: #f4f1ea;
+  --text-muted: #8e8a82;
+  --text-subtle: #66635c;
+  --text-placeholder: #6e6a63;
+}
+
+html.light {
+  --bg-canvas: #f8f6f1;
+  --bg-rail: #f1ede5;
+  --bg-panel: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: #f4f0e8;
+  --bg-selected: #efe9dc;
+  --border-hairline: #e2ddd3;
+  --accent: #8c6b32;
+  --accent-hover: #765827;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(140, 107, 50, 0.1);
+  --text-primary: #141416;
+  --text-muted: #625d54;
+  --text-subtle: #8f897e;
+  --text-placeholder: #9c9589;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Inter", "Noto Sans Ethiopic", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans SC", system-ui, sans-serif;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  *:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.lux-rail {
+  background-color: var(--bg-rail);
+  border-color: var(--border-hairline);
+}
+
+.lux-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+}
+
+.lux-elevated {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.lux-border {
+  border-color: var(--border-hairline);
+}
+
+.lux-text {
+  color: var(--text-primary);
+}
+
+.lux-muted {
+  color: var(--text-muted);
+}
+
+.lux-subtle {
+  color: var(--text-subtle);
+}
+
+.lux-accent {
+  color: var(--accent);
+}
+
+.lux-accent-border {
+  border-color: var(--accent);
+}
+
+.lux-nav-active {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.lux-hover:hover {
+  background-color: var(--bg-hover);
+}
+
+.lux-btn-gold {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.lux-btn-gold:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.lux-btn-gold:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lux-btn-ghost {
+  background-color: transparent;
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.lux-btn-ghost:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.lux-btn-ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lux-input {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+
+.lux-input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.lux-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.lux-cap-badge {
+  font-size: 10px;
+  line-height: 1;
+  padding: 4px 7px;
+  border-radius: 2px;
+  border: 1px solid var(--border-hairline);
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.lux-cap-badge.unavailable {
+  color: var(--text-subtle);
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+@keyframes luxShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.lux-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(223, 195, 148, 0.08) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: luxShimmer 1.6s infinite linear;
+}
+
+@keyframes micPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(223, 195, 148, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(223, 195, 148, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(223, 195, 148, 0);
+  }
+}
+
+.mic-pulse {
+  animation: micPulse 1.6s infinite;
+}
+
+.kicker {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
