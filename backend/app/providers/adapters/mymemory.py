@@ -180,7 +180,7 @@ class MyMemoryAdapter(BaseTranslationProvider):
         response_data = body.get("responseData") or {}
         translated = response_data.get("translatedText") or ""
         status_code = body.get("responseStatus")
-        warning = "MYMEMORY WARNING" in translated.upper()
+        warning = "MYMEMORY WARNING" in translated.upper() 
         if status_code in (429, "429") or warning:
             raise ProviderUnavailableError(
                 "MyMemory is temporarily rate-limited. Wait and try again, or configure another translation provider.",
